@@ -1,0 +1,12 @@
+Flask>=2.0.0
+Flask-Cors
+asgiref
+uvicorn
+sqlalchemy
+psycopg2-binary
+google-genai
+groq
+httpx
+python-dotenv
+python-multipart
+aiohttp
