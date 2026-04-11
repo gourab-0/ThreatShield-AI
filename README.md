@@ -44,11 +44,16 @@ A sophisticated normalization engine combines data from 10+ sources to calculate
 
 ## 🖼️ Project Screenshots
 
-### Login Page
-![Login Page](./loginpage.png)
-
-### Register Page
-![Register Page](./registerpage.png)
+<table>
+  <tr>
+    <th>Login Page</th>
+    <th>Register Page</th>
+  </tr>
+  <tr>
+    <td><img src="./loginpage.png" width="300"/></td>
+    <td><img src="./registerpage.png" width="300"/></td>
+  </tr>
+</table>
 
 ### Dashboard
 ![Dashboard](./dashboard.png)
