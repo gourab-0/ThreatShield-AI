@@ -1,32 +1,131 @@
-# ThreatShield AI
+# ThreatShield AI 🛡️
 
-ThreatShield AI is a web app for checking IP addresses, domains, URLs, email addresses, and uploaded files against external threat-intelligence services. It presents provider findings as a normalized 0–100 risk score, rule-based MITRE ATT&CK mappings, recommended response actions, and an AI-generated summary.
+ThreatShield AI is a web application for checking IP addresses, domains, URLs, email addresses, and uploaded files against external threat-intelligence services. It presents provider findings through a normalized **0–100 risk score**, rule-based MITRE ATT&CK mappings, recommended response actions, and an AI-generated security summary.
 
-**Live demo:** https://threat-shield-ai-phi.vercel.app
+**Live Demo:** https://threat-shield-ai-phi.vercel.app
 
-## Project
+---
 
-Built as a 24-hour NEOFuture Hackathon project in April 2026 by a team of 3.
+## 🚀 Project Overview
 
-## How a scan works
+Built as a **24-hour NEOFuture Hackathon project in April 2026** by a team of 3.
 
-1. An AI routing helper tries Gemini and then Groq to classify the target and suggest a provider route. If those calls are unavailable, it uses a static routing table. The runner selects providers for the detected scan path and starts eligible provider checks concurrently.
-2. Provider responses are normalized into a risk score from 0 to 100 and associated tags.
-3. Rules map tags to MITRE ATT&CK techniques, and the backend generates immediate, short-term, and compliance response actions.
-4. The summary generator tries Gemini, then xAI Grok and Groq when configured. If AI services are unavailable, it returns an unavailable message.
-5. The scan record and its results are saved to the configured PostgreSQL database.
+ThreatShield AI combines multiple threat-intelligence providers with AI-assisted routing and analysis to deliver unified security assessments through a single interface.
 
-## Providers by scan path
+## 🧠 How a Scan Works
 
-| Scan path | Providers used by the backend |
-| --- | --- |
-| IP | VirusTotal, AbuseIPDB, IPQualityScore, IPHub |
-| Domain | VirusTotal, URLhaus, Google Safe Browsing, IPQualityScore; AbuseIPDB and IPHub are also queried when the domain resolves to an IP address |
-| URL | VirusTotal, URLhaus, Google Safe Browsing, IPQualityScore; AbuseIPDB and IPHub are also queried when the URL resolves to an IP address |
-| Email | Antideo and Hunter.io check the address; VirusTotal checks its domain |
-| File upload / hash | The backend calculates a SHA-256 hash and queries VirusTotal and MalwareBazaar concurrently. Hybrid Analysis is queried when VirusTotal has no prior analysis for that hash. |
+1. **AI-Based Routing:** An AI routing helper attempts to use Gemini, followed by Groq, to classify the target and suggest an appropriate provider route. If both are unavailable, a static routing table is used.
+2. **Parallel Provider Analysis:** The scan runner selects eligible providers for the detected scan path and executes their checks concurrently.
+3. **Risk Scoring:** Provider responses are normalized into a unified risk score ranging from 0 to 100, alongside relevant threat tags.
+4. **MITRE ATT&CK Mapping:** Rule-based mappings associate detected threat tags with relevant MITRE ATT&CK techniques.
+5. **Response Recommendations:** The backend generates immediate, short-term, and compliance-related response actions.
+6. **AI Security Summary:** The summary generator attempts Gemini, followed by xAI Grok and Groq when configured. If AI services are unavailable, it returns an unavailable message.
+7. **Database Storage:** Scan records and their associated results are saved to the configured PostgreSQL database.
 
-## Limitations
+## 📡 Integrated Threat Intelligence Providers
 
-- MITRE ATT&CK mappings are produced by rules over provider tags; they are not a full behavioral analysis.
-- This was built within hackathon scope. Provider results depend on configured API access, and IP-based checks for domains and URLs depend on successful DNS resolution.
+| Scan Path | Providers Used by the Backend |
+|---|---|
+| IP Address | VirusTotal, AbuseIPDB, IPQualityScore, IPHub |
+| Domain | VirusTotal, URLhaus, Google Safe Browsing, IPQualityScore |
+| URL | VirusTotal, URLhaus, Google Safe Browsing, IPQualityScore |
+| Email | Antideo, Hunter.io, VirusTotal (domain verification) |
+| File Upload / Hash | VirusTotal, MalwareBazaar, Hybrid Analysis (conditional) |
+
+**Additional Provider Checks:**
+- Domain and URL scans also query AbuseIPDB and IPHub when the target successfully resolves to an IP address.
+- Email scans use Antideo and Hunter.io for address checks, while VirusTotal checks the associated domain.
+- File scans calculate the SHA-256 hash and query VirusTotal and MalwareBazaar concurrently. Hybrid Analysis is queried when VirusTotal has no prior analysis for that hash.
+
+## 📊 Risk Assessment & Intelligence
+
+- **Unified Risk Score:** Normalized threat scoring from 0–100.
+- **Threat Classification:** Safe, Suspicious, and Malicious severity categories.
+- **MITRE ATT&CK Mapping:** Rule-based identification of relevant attack techniques.
+- **Response Recommendations:** Immediate, short-term, and compliance-related actions.
+- **AI-Generated Summary:** A consolidated explanation of scan findings and potential security risks.
+
+## 🖼️ Project Screenshots
+
+### Authentication
+
+| Login Page | Register Page |
+|:---:|:---:|
+| <img src="./loginpage.png" width="350" alt="ThreatShield AI Login Page"/> | <img src="./registerpage.png" width="350" alt="ThreatShield AI Register Page"/> |
+
+### Dashboard
+
+![ThreatShield AI Dashboard](./dashboard.png)
+
+### Scan History
+
+![ThreatShield AI Scan History](./scanhistory.png)
+
+### Scan Results
+
+![ThreatShield AI Scan Results](./scanresultpage.png)
+
+---
+
+## 🏗️ Technology Stack
+
+**Backend**
+- Python
+- Flask
+- Asynchronous provider execution
+- AI routing and summary generation
+- SQLAlchemy
+- PostgreSQL (Supabase)
+
+**Frontend**
+- React
+- Vite
+- TypeScript
+- Tailwind CSS
+- Lucide Icons
+- Drag-and-drop file upload interface
+
+**AI Integration**
+- Google Gemini
+- Groq (Llama)
+- xAI Grok (summary generation)
+
+## 🧪 API Endpoints
+
+### `POST /api/scan`
+
+Performs threat-intelligence analysis for IP addresses, domains, URLs, and email addresses.
+
+**Example Input:**
+
+```json
+{
+  "target": "bad-actor@malicious.com"
+}
+```
+
+### `POST /api/scan/file`
+
+Performs file reputation analysis using calculated SHA-256 hashes and external malware intelligence providers.
+
+**Input:** Multipart Form Data containing the file.
+
+---
+
+## ⚠️ Limitations
+
+- MITRE ATT&CK mappings are generated through rules based on provider tags; they do not represent a complete behavioral analysis.
+- The platform was developed within the time and scope constraints of a 24-hour hackathon.
+- Provider results depend on the availability of external services and configured API access.
+- IP-based checks for domains and URLs depend on successful DNS resolution.
+- AI-generated summaries and routing decisions may be unavailable when the corresponding AI services are inaccessible.
+
+## 🙌 Team & Credits
+
+- **Gourab Ghosh** – Backend Development & Testing
+- **Siddharth Pandey** – Frontend Development & Testing
+- **Abhay Pandey** – Database Management & Testing
+
+---
+
+*ThreatShield AI was developed as a hackathon project to demonstrate the integration of AI-assisted orchestration and multi-source threat intelligence into a unified security analysis platform.*
